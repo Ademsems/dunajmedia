@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
 import LegalPage from '@/components/LegalPage';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/ochrana-udajov',
   title: 'Ochrana osobných údajov | Dunajmedia',
   description: 'Zásady ochrany osobných údajov spoločnosti Dunajmedia v súlade s GDPR.',
-};
+});
 
 const sections = [
   {

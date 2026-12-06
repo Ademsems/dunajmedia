@@ -7,7 +7,8 @@ import { ArrowLeft, Clock, Calendar } from 'lucide-react';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
 import PortableTable from '@/components/PortableTable';
-import { SITE_URL, blogPostingJsonLd, faqPageJsonLd } from '@/lib/jsonld';
+import { blogPostingJsonLd, faqPageJsonLd } from '@/lib/jsonld';
+import { OG_IMAGE, absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,9 +32,35 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const post = await getPostBySlug(params.slug);
+    const url = absoluteUrl(`/blog/${post?.slug?.current ?? params.slug}`);
+    const seoTitle = typeof post?.seoTitle === 'string' ? post.seoTitle.trim() : '';
+    // seoTitle is the exact <title> (absolute skips the layout's "| Dunajmedia" template);
+    // without it we keep the previous behaviour.
+    const title = seoTitle
+      ? { absolute: seoTitle }
+      : post?.title
+        ? `${post.title} | Dunajmedia Blog`
+        : 'Blog | Dunajmedia';
+    const ogTitle = seoTitle || post?.title || 'Blog | Dunajmedia';
+    const description = post?.excerpt || '';
     return {
-      title: post?.title ? `${post.title} | Dunajmedia Blog` : 'Blog | Dunajmedia',
-      description: post?.excerpt || '',
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: {
+        type: 'article',
+        locale: 'sk_SK',
+        siteName: 'Dunajmedia',
+        url,
+        title: ogTitle,
+        description,
+        ...(post?.publishedAt ? { publishedTime: post.publishedAt } : {}),
+        images: [
+          post?.mainImage
+            ? { url: urlFor(post.mainImage).width(1200).height(630).url(), width: 1200, height: 630, alt: post.title }
+            : OG_IMAGE,
+        ],
+      },
     };
   } catch {
     return { title: 'Blog | Dunajmedia' };
@@ -154,7 +181,7 @@ export default async function BlogPostPage({ params }: Props) {
     publishedAt: post.publishedAt,
     updatedAt: post._updatedAt,
     imageUrl: post.mainImage ? urlFor(post.mainImage).width(1400).height(700).url() : null,
-    url: `${SITE_URL}/blog/${post.slug?.current ?? params.slug}`,
+    url: absoluteUrl(`/blog/${post.slug?.current ?? params.slug}`),
   });
   const faqPage = faqPageJsonLd(post.faq);
 

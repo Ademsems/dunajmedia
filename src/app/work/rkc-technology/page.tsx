@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/work/rkc-technology',
   title: 'RKC Technology — Prípadová štúdia | Dunajmedia',
   description: 'Prípadová štúdia: dvojjazyčná korporátna webstránka pre RKC Technology — slovenského distribútora navigačných technológií.',
   robots: { index: false },
-};
+});
 
 export default function RKCTechnologyPage() {
   return (

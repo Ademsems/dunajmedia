@@ -12,6 +12,14 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'seoTitle',
+      title: 'SEO Title',
+      type: 'string',
+      description:
+        'Optional. Used as the exact <title> shown in Google and browser tabs (the "| Dunajmedia" suffix is NOT added). Leave empty to use "<Title> | Dunajmedia Blog". Aim for 60 characters or fewer.',
+      validation: (Rule) => Rule.max(70).warning('Titles over ~60 characters are usually truncated in search results.'),
+    }),
+    defineField({
       name: 'slug',
       title: 'Slug',
       type: 'slug',

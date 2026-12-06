@@ -11,6 +11,7 @@ import Preloader from '@/components/Preloader';
 import CustomCursor from '@/components/CustomCursor';
 import { ToastProvider } from '@/components/Toaster';
 import { introGuardScript } from '@/lib/intro';
+import { SITE_URL } from '@/lib/site';
 
 const ViewportMeta = () => (
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,8 +25,8 @@ const SchemaOrg = () => (
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           "name": "Dunajmedia",
-          "image": "https://dunajmedia.sk/og-image.jpg",
-          "url": "https://dunajmedia.sk",
+          "image": `${SITE_URL}/og-image.jpg`,
+          "url": SITE_URL,
           "telephone": "+421949123456",
           "address": {
             "@type": "PostalAddress",
@@ -103,7 +104,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://dunajmedia.sk'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Dunajmedia | Digitálna Agentúra Bratislava | Tvorba Web Stránok & SEO',
     template: '%s | Dunajmedia',
@@ -134,7 +135,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'sk_SK',
     alternateLocale: 'en_US',
-    url: 'https://dunajmedia.sk',
+    url: SITE_URL,
     siteName: 'Dunajmedia',
     title: 'Dunajmedia | Prémiová Digitálna Agentúra Bratislava',
     description: 'Tvorba web stránok, správa sociálnych sietí, AI-SEO a growth marketing. Vaša úspešná digitálna prítomnosť začína tu.',
