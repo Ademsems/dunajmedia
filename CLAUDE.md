@@ -86,6 +86,7 @@ src/
     gtag.ts                       — gaEvent() helper for firing GA4 custom events client-side
     intro.ts                      — INTRO_STORAGE_KEY + introGuardScript (inline <head> script for the preloader)
     contactPrefill.ts             — CONTACT_FORM_ID, CONTACT_PREFILL_EVENT (quiz → ContactForm)
+    site.ts                       — SITE_URL (https://www.dunajmedia.sk), absoluteUrl(), pageMetadata() (canonical + og:url per page)
     jsonld.ts                     — pure builders: blogPostingJsonLd(), faqPageJsonLd(), SITE_URL
     sanity.ts                     — Sanity client + GROQ queries (getPostBySlug also fetches _updatedAt and faq)
 ```
@@ -194,6 +195,14 @@ All images moved to `/public/our-work/`:
 - Data shape: `{_type:'table', rows:[{_type:'tableRow', _key, cells:[string,…]}]}` — first row is treated as the header
 - Rendering: `src/components/PortableTable.tsx` is registered as `types.table` in the blog page's `portableTextComponents`. Semantic `<table>`, first row → `<thead>` with `<th scope="col">`, rest → `<tbody>`; wrapper is `overflow-x-auto` + focusable (keyboard scroll) with a column-based `min-width` (7rem/column) so wide tables scroll inside the box on mobile instead of widening the page. Colors are the literal brand hexes (surface `#0B1224`, borders `#1E293B`, header text white, body text `#94A3B8`) — intentionally not the `navy`/`slate-text` tokens. Empty tables render nothing
 - Verify schema after Sanity/plugin changes with `npx sanity schema validate` (loads `sanity.config.ts`; no login needed)
+
+## Canonical host, canonical/og:url, seoTitle (2026-12-06)
+- **Single base URL: `https://www.dunajmedia.sk`** (apex `dunajmedia.sk` 307-redirects to www). It lives in ONE place: `SITE_URL` in `src/lib/site.ts` (`jsonld.ts` re-exports it). Used by `metadataBase`, root OG url, LocalBusiness JSON-LD, `robots.ts` Sitemap line, `sitemap.ts`, BlogPosting. Never write `https://dunajmedia.sk` for site URLs (email addresses and the `*.dunajmedia.sk` demo subdomains are unaffected)
+- Every public page sets `export const metadata = pageMetadata({ path: '/x', title, description, … })` (`src/lib/site.ts`) → self-referencing `<link rel="canonical">` + `og:url` for that page. The helper repeats the shared OG fields (type/locale/siteName/image) because Next **replaces** `openGraph` wholesale when a page sets it. **New pages must use `pageMetadata`** — do NOT put `alternates.canonical` in the root layout (it would canonicalise every page to the homepage). `/studio` is noindex and has none
+- Blog posts: `generateMetadata` in `blog/[slug]/page.tsx` sets canonical + `og:url` (type `article`, image = post mainImage else `/og-image.jpg`). BlogPosting JSON-LD has top-level `url` and `@id` (`<url>#article`) plus `mainEntityOfPage.@id`, all on the www URL
+- **`seoTitle`** (optional string on `post`, fetched by `getPostBySlug`): when set, it is the exact `<title>` (`title: { absolute }`, so the layout's ` | Dunajmedia` suffix is NOT added) and og:title; when empty, `<title>` is `<title> | Dunajmedia Blog` as before
+- The old static `public/sitemap.xml` (6 apex URLs, no posts) was deleted — a file in `public/` shadows `src/app/sitemap.ts`. Don't re-add one
+- Known, untouched: page `<title>`s that already end in "| Dunajmedia" get the layout template suffix appended again ("… | Dunajmedia | Dunajmedia")
 
 ## Key Decisions & Patterns
 - All page-level components follow Server Component (page.tsx exports metadata) + Client Component (PageClient.tsx with 'use client') pattern

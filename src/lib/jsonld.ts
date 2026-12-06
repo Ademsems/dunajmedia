@@ -1,4 +1,6 @@
-export const SITE_URL = 'https://dunajmedia.sk';
+import { SITE_URL } from '@/lib/site';
+
+export { SITE_URL };
 
 const organization = { '@type': 'Organization', name: 'Dunajmedia', url: SITE_URL };
 
@@ -24,6 +26,8 @@ export function blogPostingJsonLd({ title, excerpt, publishedAt, updatedAt, imag
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    url,
     headline: title,
     description: excerpt?.trim() || undefined,
     image: imageUrl || undefined,

@@ -1,9 +1,10 @@
 import { MetadataRoute } from 'next';
 import { client } from '@/lib/sanity';
+import { SITE_URL } from '@/lib/site';
 
 export const revalidate = 3600; // refresh sitemap every hour
 
-const BASE_URL = 'https://dunajmedia.sk';
+const BASE_URL = SITE_URL;
 
 const staticPages: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}`,                                           lastModified: new Date(), changeFrequency: 'weekly',  priority: 1.0 },

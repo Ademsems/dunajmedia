@@ -22,6 +22,7 @@ export async function getAllPosts() {
       *[_type == "post"] | order(publishedAt desc) {
         _id,
         title,
+        seoTitle,
         slug,
         excerpt,
         publishedAt,
@@ -44,6 +45,7 @@ export async function getPostBySlug(slug: string) {
         _id,
         _updatedAt,
         title,
+        seoTitle,
         slug,
         excerpt,
         publishedAt,
@@ -80,6 +82,7 @@ export async function getPostsByCategory(category: string) {
       *[_type == "post" && $category in categories[]->title] | order(publishedAt desc) {
         _id,
         title,
+        seoTitle,
         slug,
         excerpt,
         publishedAt,
