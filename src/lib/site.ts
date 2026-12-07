@@ -22,6 +22,8 @@ interface PageMetadataInput {
   /** Path of the page itself, e.g. '/services/seo-optimalizacia' */
   path: string;
   title: string;
+  /** Use `title` verbatim (skip the layout's " | Dunajmedia" suffix) */
+  absoluteTitle?: boolean;
   description: string;
   /** Override og:title / og:description when they should differ from <title> / description */
   ogTitle?: string;
@@ -37,6 +39,7 @@ interface PageMetadataInput {
 export function pageMetadata({
   path,
   title,
+  absoluteTitle,
   description,
   ogTitle,
   ogDescription,
@@ -44,7 +47,7 @@ export function pageMetadata({
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path);
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     ...(robots ? { robots } : {}),
     alternates: { canonical: url },

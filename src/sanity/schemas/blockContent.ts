@@ -1,4 +1,4 @@
-import { defineType, defineArrayMember } from 'sanity';
+import { defineType, defineArrayMember, defineField } from 'sanity';
 
 export default defineType({
   name: 'blockContent',
@@ -42,6 +42,15 @@ export default defineType({
     defineArrayMember({
       type: 'image',
       options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+          description: 'Describe what the image shows (required — used as the img alt attribute for accessibility and SEO).',
+          validation: (Rule) => Rule.required().error('Add alt text for this image'),
+        }),
+      ],
     }),
     defineArrayMember({ type: 'table' }),
   ],

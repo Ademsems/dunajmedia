@@ -38,6 +38,14 @@ export default defineType({
       title: 'Main Image',
       type: 'image',
       options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+          description: 'Short description of the image for screen readers and Google Images. Falls back to the post title if empty.',
+        }),
+      ],
     }),
     defineField({
       name: 'categories',

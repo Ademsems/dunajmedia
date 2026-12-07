@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ...(post?.publishedAt ? { publishedTime: post.publishedAt } : {}),
         images: [
           post?.mainImage
-            ? { url: urlFor(post.mainImage).width(1200).height(630).url(), width: 1200, height: 630, alt: post.title }
+            ? { url: urlFor(post.mainImage).width(1200).height(630).url(), width: 1200, height: 630, alt: post.mainImage.alt || post.title }
             : OG_IMAGE,
         ],
       },
@@ -195,7 +195,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="relative h-[50vh] min-h-[400px] w-full">
             <Image
               src={urlFor(post.mainImage).width(1400).height(700).url()}
-              alt={post.title}
+              alt={post.mainImage.alt || post.title}
               fill
               className="object-cover"
               priority
