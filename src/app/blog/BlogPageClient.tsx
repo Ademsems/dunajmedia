@@ -24,7 +24,7 @@ interface Post {
   slug: { current: string };
   excerpt: string;
   publishedAt: string;
-  mainImage?: object;
+  mainImage?: { alt?: string | null; [key: string]: unknown };
   category?: string;
   readTime?: string;
 }
@@ -177,7 +177,7 @@ export default function BlogPageClient() {
                       {post.mainImage ? (
                         <Image
                           src={urlFor(post.mainImage).width(600).height(300).url()}
-                          alt={post.title}
+                          alt={post.mainImage?.alt || post.title}
                           fill
                           className="object-cover group-hover:scale-105 transition-transform duration-500"
                         />

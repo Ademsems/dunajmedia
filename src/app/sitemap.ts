@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
-import { client } from '@/lib/sanity';
+import { freshClient, POST_TAG } from '@/lib/sanity';
 import { SITE_URL } from '@/lib/site';
 
-export const revalidate = 3600; // refresh sitemap every hour
+// On-demand refresh comes from the Sanity webhook (/api/revalidate); this is only the safety net.
+export const revalidate = 600;
 
 const BASE_URL = SITE_URL;
 
@@ -24,11 +25,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogPosts: MetadataRoute.Sitemap = [];
 
   try {
-    const posts = await client.fetch<{ slug: string; _updatedAt: string }[]>(
+    const posts = await freshClient.fetch<{ slug: string; _updatedAt: string }[]>(
       `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] | order(publishedAt desc) {
         "slug": slug.current,
         _updatedAt
-      }`
+      }`,
+      {},
+      { next: { tags: [POST_TAG] } }
     );
 
     blogPosts = posts.map(({ slug, _updatedAt }) => ({

@@ -12,12 +12,10 @@ import MarqueeTicker from '@/components/MarqueeTicker';
 
 export const metadata: Metadata = pageMetadata({
   path: '/',
-  ogTitle: 'Dunajmedia | Prémiová Digitálna Agentúra Bratislava',
-  ogDescription:
-    'Tvorba web stránok, správa sociálnych sietí, AI-SEO a growth marketing. Vaša úspešná digitálna prítomnosť začína tu.',
-  title: 'Domov | Dunajmedia — Digitálna Agentúra Bratislava',
+  absoluteTitle: true,
+  title: 'Digitálna agentúra Bratislava – weby, SEO a sociálne siete',
   description:
-    'Prémiová digitálna agentúra Bratislava. Tvorba web stránok, správa sociálnych sietí, AI-driven SEO a growth marketing pre úspešné slovenské firmy.',
+    'Digitálna agentúra Bratislava: tvorba web stránok od 349 €, SEO a správa sociálnych sietí. Weby do 48–72 hodín, fixné ceny. Ozvite sa nám.',
 });
 
 export default function HomePage() {

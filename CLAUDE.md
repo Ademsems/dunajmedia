@@ -204,6 +204,14 @@ All images moved to `/public/our-work/`:
 - The old static `public/sitemap.xml` (6 apex URLs, no posts) was deleted — a file in `public/` shadows `src/app/sitemap.ts`. Don't re-add one
 - Known, untouched: page `<title>`s that already end in "| Dunajmedia" get the layout template suffix appended again ("… | Dunajmedia | Dunajmedia")
 
+## Sitemap revalidation webhook, homepage title, image alt (2026-12-07)
+- **Why the sitemap was stale:** `sitemap.ts` was ISR (`revalidate = 3600`) and read Sanity through the CDN client, so a new post could be missing for up to an hour+ (Vercel `x-vercel-cache: HIT`). Fixed two ways: (1) `sitemap.ts` now uses `freshClient` (`useCdn: false`, `src/lib/sanity.ts`) with cache tag `POST_TAG` (`sanity-post`) and a 600 s fallback `revalidate`; (2) **on-demand:** `POST /api/revalidate` (`src/app/api/revalidate/route.ts`) verifies the Sanity webhook signature (`parseBody` from `next-sanity/webhook`, secret = env `SANITY_REVALIDATE_SECRET`), and for `_type == "post"` calls `revalidateTag(POST_TAG)` + `revalidatePath` for `/sitemap.xml`, `/blog`, `/blog/<slug>`. Unsigned/invalid → 401; secret unset → 500
+- Drafts never reach the sitemap: published perspective + `!(_id in path("drafts.**"))` in the query. All URLs come from `SITE_URL` (www)
+- `/blog` index fetches posts **client-side** from the Sanity CDN, and `/blog/[slug]` is `force-dynamic` — neither is cached by Next, so only the sitemap really needed the webhook
+- **Sanity webhook (manage.sanity.io → project → API → Webhooks):** URL `https://www.dunajmedia.sk/api/revalidate`, dataset `production`, trigger on Create + Update + Delete, filter `_type == "post"`, projection `{_type, "slug": slug.current}`, HTTP POST, API version `v2021-03-25` or later, secret = same value as `SANITY_REVALIDATE_SECRET` in Vercel (Production + Preview), then redeploy once so the env var is live
+- **Homepage `<title>`** is now "Digitálna agentúra Bratislava – weby, SEO a sociálne siete" with `absoluteTitle: true` in `pageMetadata` (skips the layout's `| Dunajmedia` template); og:title/description match title/description. `pageMetadata` takes `absoluteTitle` for any page that should skip the suffix
+- **Image alt:** `mainImage` (post.ts) and body images (`blockContent.ts`) have an `alt` string field; **required on body images**. Renderer: body `<img alt={value.alt || ''}>`; hero, list cards and og:image use `mainImage.alt || post.title`. Existing posts have no alt yet — editors must fill it in /studio (body images will show a validation error until they do)
+
 ## Key Decisions & Patterns
 - All page-level components follow Server Component (page.tsx exports metadata) + Client Component (PageClient.tsx with 'use client') pattern
 - Most service/about pages use inline SK/EN strings (`isSk ? 'Slovak' : 'English'`) rather than JSON keys
