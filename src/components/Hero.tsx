@@ -75,22 +75,22 @@ export default function Hero() {
             viewport={{ once: true, amount: 0.2 }}
             className="max-w-4xl"
           >
-            {/* Badge */}
-            <motion.div variants={itemVariants}>
+            {/* Badge — this is the page's only <h1> (target keyword) */}
+            <motion.h1 variants={itemVariants}>
               <span className="inline-flex items-center gap-2 font-mono text-xs text-aqua uppercase tracking-widest border border-aqua/30 bg-aqua/5 backdrop-blur-sm px-4 py-2 rounded-full mb-6 sm:mb-8">
                 <span className="w-1.5 h-1.5 bg-aqua rounded-full animate-pulse" />
                 {t('home.hero.badge')}
               </span>
-            </motion.div>
+            </motion.h1>
 
-            {/* Headline */}
-            <motion.h1
+            {/* Visual tagline (kept as the big headline, but not an <h1>) */}
+            <motion.p
               variants={itemVariants}
               className="font-display font-bold leading-[1.1] sm:leading-[0.95] mb-6"
             >
               <span className="block text-4xl min-[400px]:text-5xl sm:text-7xl lg:text-8xl text-slate-lightest">
                 {t('home.hero.headline1')}
-              </span>
+              </span>{' '}
               <span
                 className="block w-fit font-serif italic font-normal pr-[0.12em] text-[2.6rem] min-[400px]:text-[3.3rem] sm:text-[5rem] lg:text-[6.6rem] leading-[0.95]"
                 style={{
@@ -101,11 +101,11 @@ export default function Hero() {
                 }}
               >
                 {t('home.hero.headline2')}
-              </span>
+              </span>{' '}
               <span className="block text-4xl min-[400px]:text-5xl sm:text-7xl lg:text-8xl text-slate-lightest">
                 {t('home.hero.headline3')}
               </span>
-            </motion.h1>
+            </motion.p>
 
             {/* Subtext */}
             <motion.p
