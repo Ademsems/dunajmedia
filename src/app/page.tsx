@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
   title: 'Digitálna agentúra Bratislava – weby, SEO a sociálne siete',
   description:
-    'Digitálna agentúra Bratislava: tvorba web stránok od 349 €, SEO a správa sociálnych sietí. Weby do 48–72 hodín, fixné ceny. Ozvite sa nám.',
+    'Digitálna agentúra Bratislava: tvorba web stránok od 349 €, SEO a správa sociálnych sietí. Weby do 48–72 hodín, fixné ceny. Bezplatná konzultácia.',
 });
 
 export default function HomePage() {
