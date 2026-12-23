@@ -739,5 +739,17 @@
   },
   "showreel": {
     "aria": "Animated Dunajmedia agency showreel: web design, AI SEO and GEO, social media, branding and growth."
+  },
+  "links": {
+    "tagline": "Digital marketing agency in Bratislava",
+    "services": {
+      "title": "Our services",
+      "web": "Web design",
+      "seo": "SEO, GEO, AEO",
+      "social": "Social media management"
+    },
+    "posts": "From our posts",
+    "call": "Call",
+    "email": "Send an email"
   }
 }
