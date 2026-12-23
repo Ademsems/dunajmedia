@@ -27,12 +27,12 @@ const SchemaOrg = () => (
           "name": "Dunajmedia",
           "image": `${SITE_URL}/og-image.jpg`,
           "url": SITE_URL,
-          "telephone": "+421949123456",
+          "telephone": "+421952049119",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Digitalna 1",
+            "streetAddress": "Obchodná 12",
             "addressLocality": "Bratislava",
-            "postalCode": "841 01",
+            "postalCode": "811 06",
             "addressCountry": "SK"
           },
           "hasMap": "https://www.google.com/maps/search/Dunajmedia", // Replace with actual map URL
