@@ -8,6 +8,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CookieBanner from '@/components/CookieBanner';
 import Preloader from '@/components/Preloader';
+import SiteChrome from '@/components/SiteChrome';
 import CustomCursor from '@/components/CustomCursor';
 import { ToastProvider } from '@/components/Toaster';
 import { introGuardScript } from '@/lib/intro';
@@ -171,10 +172,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
           <ToastProvider>
             <Preloader />
-            <TopBar />
-            <Navbar />
+            <SiteChrome>
+              <TopBar />
+              <Navbar />
+            </SiteChrome>
             <main className="min-h-screen">{children}</main>
-            <Footer />
+            <SiteChrome>
+              <Footer />
+            </SiteChrome>
             <CookieBanner />
             <CustomCursor />
           </ToastProvider>

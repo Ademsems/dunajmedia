@@ -739,5 +739,17 @@
   },
   "showreel": {
     "aria": "Animované showreel agentúry Dunajmedia: tvorba webov, AI SEO a GEO, sociálne siete, branding a rast."
+  },
+  "links": {
+    "tagline": "Digitálna marketingová agentúra v Bratislave",
+    "services": {
+      "title": "Naše služby",
+      "web": "Tvorba webov",
+      "seo": "SEO, GEO, AEO",
+      "social": "Správa sociálnych sietí"
+    },
+    "posts": "Z našich príspevkov",
+    "call": "Zavolať",
+    "email": "Napísať e-mail"
   }
 }
