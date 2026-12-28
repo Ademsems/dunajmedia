@@ -49,6 +49,45 @@ export async function getAllPosts() {
   }
 }
 
+export interface BlogListPost {
+  _id: string;
+  title: string;
+  slug: { current: string };
+  excerpt?: string;
+  publishedAt: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  mainImage?: { alt?: string | null; [key: string]: any };
+  category?: string;
+  readTime?: string;
+}
+
+export interface BlogCategory {
+  _id: string;
+  title: string;
+}
+
+// Server-side data for the /blog index. Published posts only. Deliberately does NOT catch errors:
+// if Sanity is unreachable, Next keeps serving the last good page instead of caching an empty list.
+export async function getBlogIndex(): Promise<{ posts: BlogListPost[]; categories: BlogCategory[] }> {
+  return freshClient.fetch(
+    `{
+      "posts": *[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] | order(publishedAt desc) {
+        _id,
+        title,
+        slug,
+        excerpt,
+        publishedAt,
+        mainImage,
+        "category": categories[0]->title,
+        "readTime": round(length(pt::text(body)) / 5 / 180) + " min"
+      },
+      "categories": *[_type == "category" && !(_id in path("drafts.**"))] | order(title asc) { _id, title }
+    }`,
+    {},
+    { next: { tags: [POST_TAG] } }
+  );
+}
+
 export async function getPostBySlug(slug: string) {
   try {
     return await client.fetch(`
@@ -106,4 +145,4 @@ export async function getPostsByCategory(category: string) {
     console.error('getPostsByCategory error:', error);
     return [];
   }
-}
+}

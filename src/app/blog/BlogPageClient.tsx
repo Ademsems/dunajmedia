@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Clock, ArrowRight, Tag, Send, Loader2 } from 'lucide-react';
+import { Clock, ArrowRight, Tag, Send } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import ContactForm from '@/components/ContactForm';
-import { getAllPosts, getAllCategories, urlFor } from '@/lib/sanity';
+import { urlFor, type BlogCategory, type BlogListPost } from '@/lib/sanity';
 
 const gradients = [
   'from-aqua/20 to-navy',
@@ -18,48 +18,17 @@ const gradients = [
   'from-blue-500/20 to-navy',
 ];
 
-interface Post {
-  _id: string;
-  title: string;
-  slug: { current: string };
-  excerpt: string;
-  publishedAt: string;
-  mainImage?: { alt?: string | null; [key: string]: unknown };
-  category?: string;
-  readTime?: string;
+interface Props {
+  posts: BlogListPost[];
+  categories: BlogCategory[];
 }
 
-interface Category {
-  _id: string;
-  title: string;
-}
-
-export default function BlogPageClient() {
+// Posts arrive as props from the server so titles and links are in the page's HTML.
+export default function BlogPageClient({ posts, categories }: Props) {
   const { t, locale } = useLanguage();
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
   const [activeCategory, setActiveCategory] = useState('all');
-  const [loading, setLoading] = useState(true);
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
-
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const [fetchedPosts, fetchedCategories] = await Promise.all([
-          getAllPosts(),
-          getAllCategories(),
-        ]);
-        setPosts(fetchedPosts);
-        setCategories(fetchedCategories);
-      } catch (error) {
-        console.error('Error fetching blog data:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchData();
-  }, []);
 
   const filteredPosts = activeCategory === 'all'
     ? posts
@@ -74,6 +43,7 @@ export default function BlogPageClient() {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
+      timeZone: 'Europe/Bratislava',
     });
   };
 
@@ -136,15 +106,8 @@ export default function BlogPageClient() {
             </div>
           )}
 
-          {/* Loading state */}
-          {loading && (
-            <div className="flex items-center justify-center py-24">
-              <Loader2 size={32} className="text-aqua animate-spin" />
-            </div>
-          )}
-
           {/* Empty state */}
-          {!loading && filteredPosts.length === 0 && (
+          {filteredPosts.length === 0 && (
             <div className="text-center py-24">
               <p className="text-slate-text font-body text-lg">
                 {locale === 'sk' ? 'Žiadne články zatiaľ.' : 'No posts yet.'}
@@ -158,9 +121,9 @@ export default function BlogPageClient() {
           )}
 
           {/* Posts grid */}
-          {!loading && filteredPosts.length > 0 && (
+          {filteredPosts.length > 0 && (
             <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <AnimatePresence mode="popLayout">
+              <AnimatePresence mode="popLayout" initial={false}>
                 {filteredPosts.map((post, i) => (
                   <motion.article
                     key={post._id}
@@ -169,7 +132,7 @@ export default function BlogPageClient() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.3, delay: i * 0.05 }}
-                    className="group rounded-2xl bg-navy border border-white/5 overflow-hidden hover:border-aqua/25 transition-all duration-300 card-hover flex flex-col"
+                    className="group relative rounded-2xl bg-navy border border-white/5 overflow-hidden hover:border-aqua/25 focus-within:ring-2 focus-within:ring-aqua/60 transition-all duration-300 card-hover flex flex-col"
                     style={{ borderColor: 'rgba(255,255,255,0.05)' }}
                   >
                     {/* Image */}
@@ -197,7 +160,7 @@ export default function BlogPageClient() {
                     {/* Content */}
                     <div className="p-6 flex flex-col flex-1">
                       <div className="flex items-center gap-3 text-xs text-slate-text font-mono mb-3">
-                        <span>{formatDate(post.publishedAt)}</span>
+                        <span suppressHydrationWarning>{formatDate(post.publishedAt)}</span>
                         {post.readTime && (
                           <>
                             <span>·</span>
@@ -209,20 +172,26 @@ export default function BlogPageClient() {
                         )}
                       </div>
                       <h2 className="font-display font-bold text-slate-lightest text-lg leading-snug mb-3 group-hover:text-aqua transition-colors duration-200 line-clamp-2">
-                        {post.title}
+                        {/* One link per card, stretched over the whole card (image, title, text, "read more") */}
+                        <Link
+                          href={`/blog/${post.slug.current}`}
+                          className="outline-none after:absolute after:inset-0 after:z-20 after:content-['']"
+                        >
+                          {post.title}
+                        </Link>
                       </h2>
                       {post.excerpt && (
                         <p className="text-slate-text text-sm font-body leading-relaxed mb-5 flex-1 line-clamp-3">
                           {post.excerpt}
                         </p>
                       )}
-                      <Link
-                        href={`/blog/${post.slug.current}`}
-                        className="inline-flex items-center gap-1.5 text-aqua text-xs font-mono uppercase tracking-wider hover:gap-2.5 transition-all group/link"
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex items-center gap-1.5 text-aqua text-xs font-mono uppercase tracking-wider group-hover:gap-2.5 transition-all"
                       >
                         {t('blog.readMore')}
-                        <ArrowRight size={12} className="group-hover/link:translate-x-0.5 transition-transform" />
-                      </Link>
+                        <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
+                      </span>
                     </div>
                   </motion.article>
                 ))}
