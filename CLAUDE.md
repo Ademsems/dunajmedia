@@ -298,3 +298,7 @@ Built on branch `feat/sprk-motion-upgrade`. Everything respects `prefers-reduced
 - **"From our posts" lists only posts that lead to a page** (blog article, case study, competition). It never links to Instagram itself
 - Entries are Sanity documents of type `linkItem` ("Link in bio" in `/studio`): the 3 newest active ones by date, refreshed within 60 s. `src/lib/linkItems.ts` tops the list up with the built-in Grand Apartman entry until newer ones push it out
 - Clicks fire the GA4 event `links_page_click` with `link_name`. Never put UTM tags on links inside the site: they would overwrite Instagram as the visit source (the Sanity field rejects them)
+
+## Current year in copy (2026-12-29)
+- Never type the current year into copy. Write `{year}` in `sk.json`/`en.json` and replace it with `useCurrentYear()` (`src/lib/useCurrentYear.ts`). It starts from `BUILD_YEAR` (set in `next.config.js`, so it matches the prerendered HTML) and corrects itself in the browser, because static pages built in December would otherwise show the old year until the next deploy
+- Used by the footer copyright line and the `/services` hero headline

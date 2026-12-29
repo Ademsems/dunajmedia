@@ -192,7 +192,7 @@
   "services": {
     "hero": {
       "label": "Naše služby",
-      "headline": "Komplexné digitálne služby pre váš úspech v roku 2026 a ďalej.",
+      "headline": "Komplexné digitálne služby pre váš úspech v roku {year} a ďalej.",
       "sub": "Ponúkame inovatívne a dátami podložené riešenia v oblasti tvorby web stránok, AI-riadeného SEO a growth marketingu, aby vaša značka dominovala online."
     },
     "items": [
