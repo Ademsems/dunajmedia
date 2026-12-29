@@ -3,8 +3,9 @@ import { pageMetadata } from '@/lib/site';
 import { getLinkItems } from '@/lib/linkItems';
 import LinksPageClient from './LinksPageClient';
 
-// New entries published in /studio show up within a minute.
-export const revalidate = 60;
+// Checked on every visit, so an entry appears exactly at its `showFrom` time. A cached page
+// would show the first visitor after a quiet night the old list.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = pageMetadata({
   path: '/links',
@@ -15,6 +16,6 @@ export const metadata: Metadata = pageMetadata({
   robots: { index: false, follow: true },
 });
 
-export default async function Page() {
-  return <LinksPageClient items={await getLinkItems()} />;
+export default function Page() {
+  return <LinksPageClient items={getLinkItems()} />;
 }
