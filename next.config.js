@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Year shown in prerendered pages; useCurrentYear() corrects it in the browser after New Year.
+  env: { BUILD_YEAR: String(new Date().getFullYear()) },
   images: {
     remotePatterns: [
       {

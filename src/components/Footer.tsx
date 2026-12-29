@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Clock, Linkedin, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { gaEvent } from '@/lib/gtag';
+import { useCurrentYear } from '@/lib/useCurrentYear';
 
 const serviceLinks = [
   { label_sk: 'Tvorba Web Stránok', label_en: 'Web Design', href: '/services/tvorba-web-stranok' },
@@ -33,6 +34,7 @@ const activeSocials = [
 
 export default function Footer() {
   const { t, locale } = useLanguage();
+  const year = useCurrentYear();
 
   return (
     <footer className="bg-navy-light border-t border-white/5 relative overflow-hidden">
@@ -191,7 +193,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-slate-text text-xs font-body">{t('footer.copyright')}</p>
+          <p className="text-slate-text text-xs font-body">{t('footer.copyright').replace('{year}', year)}</p>
           <div className="flex items-center gap-4 flex-wrap justify-center">
             {legalLinks.map(({ label_sk, label_en, href }) => (
               <Link
