@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Code2, Brain, Share2, TrendingUp, Palette, BarChart3, Check, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
+import { useCurrentYear } from '@/lib/useCurrentYear';
 import StickyCardStack from '@/components/StickyCardStack';
 import KineticHeading from '@/components/KineticHeading';
 import ContactForm from '@/components/ContactForm';
@@ -30,6 +31,7 @@ interface ProcessStep {
 
 export default function ServicesPage() {
   const { t, tArray } = useLanguage();
+  const year = useCurrentYear();
   const services = tArray<ServiceItem>('services.items');
   const steps = tArray<ProcessStep>('services.process.steps');
 
@@ -46,7 +48,7 @@ export default function ServicesPage() {
               {t('services.hero.label')}
             </span>
             <h1 className="font-display text-5xl lg:text-6xl font-bold text-slate-lightest leading-tight mb-6 max-w-3xl mx-auto">
-              {t('services.hero.headline')}
+              {t('services.hero.headline').replace('{year}', year)}
             </h1>
             <p className="text-slate-text text-xl font-body leading-relaxed max-w-2xl mx-auto">
               {t('services.hero.sub')}
